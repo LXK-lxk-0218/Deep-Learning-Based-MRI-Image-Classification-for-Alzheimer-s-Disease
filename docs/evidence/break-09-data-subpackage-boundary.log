@@ -1,0 +1,46 @@
+# Breakage experiment: break-09-data-subpackage-boundary.log
+## Applied diff
+```diff
+--- src\alzheimer_mri\data\pipeline\__init__.py
++++ src\alzheimer_mri\data\pipeline\__init__.py (broken)
+@@ -321,3 +321,5 @@
+         excluded=excluded,
+         warnings=int(final_report["summary"]["warnings"]),
+     )
++
++from alzheimer_mri.data.layouts.base import LayoutRequest  # breakage experiment
+```
+## Command
+`C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\python.exe -m pytest tests/architecture/test_layers.py -q`
+## Exit code
+1
+## Output
+```text
+........F                                                                [100%]
+================================== FAILURES ===================================
+__________ test_data_subpackages_use_only_public_package_boundaries ___________
+
+    def test_data_subpackages_use_only_public_package_boundaries() -> None:
+        violations: list[str] = []
+        data_root = PACKAGE / "data"
+        for path in _python_files(data_root):
+            current = _data_subpackage(path)
+            for module in _imported_modules(path):
+                parts = module.split(".")
+                if len(parts) < 3 or parts[:2] != ["alzheimer_mri", "data"]:
+                    continue
+                target = parts[2]
+                if current is None or target == current:
+                    continue
+                # A cross-subpackage import must target the public package, not
+                # an internal module such as data.layouts.base.
+                if len(parts) != 3:
+                    violations.append(f"{path.relative_to(ROOT)} -> {module}（跨子包必须走公开接口）")
+>       assert not violations, "\n".join(violations)
+E       AssertionError: src\alzheimer_mri\data\pipeline\__init__.py -> alzheimer_mri.data.layouts.base（跨子包必须走公开接口）
+E       assert not ['src\\alzheimer_mri\\data\\pipeline\\__init__.py -> alzheimer_mri.data.layouts.base（跨子包必须走公开接口）']
+
+tests\architecture\test_layers.py:172: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/architecture/test_layers.py::test_data_subpackages_use_only_public_package_boundaries
+```

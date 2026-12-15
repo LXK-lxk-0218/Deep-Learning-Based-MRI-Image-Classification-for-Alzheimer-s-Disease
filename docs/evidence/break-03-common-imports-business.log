@@ -1,0 +1,40 @@
+# Breakage experiment: break-03-common-imports-business.log
+## Applied diff
+```diff
+--- src\alzheimer_mri\common\timing.py
++++ src\alzheimer_mri\common\timing.py (broken)
+@@ -23,3 +23,5 @@
+ 
+     def as_dict(self) -> dict[str, float | str]:
+         return {"name": self.name, "elapsed_seconds": round(self.elapsed_seconds, 6)}
++
++from alzheimer_mri.data.config import DatasetConfig
+```
+## Command
+`C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\python.exe -m pytest tests/architecture/test_layers.py -q`
+## Exit code
+1
+## Output
+```text
+F........                                                                [100%]
+================================== FAILURES ===================================
+____________________ test_dependencies_only_point_downward ____________________
+
+    def test_dependencies_only_point_downward() -> None:
+        violations: list[str] = []
+        for layer, allowed in ALLOWED_LAYERS.items():
+            for path in _python_files(PACKAGE / layer):
+                for module in _imported_modules(path):
+                    target = _layer_of(module)
+                    if target is not None and target not in allowed:
+                        violations.append(
+                            f"{path.relative_to(ROOT)} -> {module}（{layer} 不允许依赖 {target}）"
+                        )
+>       assert not violations, "\n".join(violations)
+E       AssertionError: src\alzheimer_mri\common\timing.py -> alzheimer_mri.data.config（common 不允许依赖 data）
+E       assert not ['src\\alzheimer_mri\\common\\timing.py -> alzheimer_mri.data.config（common 不允许依赖 data）']
+
+tests\architecture\test_layers.py:56: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/architecture/test_layers.py::test_dependencies_only_point_downward
+```

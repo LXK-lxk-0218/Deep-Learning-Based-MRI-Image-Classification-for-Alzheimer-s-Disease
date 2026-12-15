@@ -1,0 +1,50 @@
+# Breakage experiment: break-02-disabled-augmentation-in-chain.log
+## Applied diff
+```diff
+--- src/alzheimer_mri/train/augmentations.py
++++ src/alzheimer_mri/train/augmentations.py (broken)
+@@ -122,8 +122,6 @@
+ def build_train_transform(settings: Sequence[AugmentationSetting]) -> transforms.Compose:
+     selected: list[nn.Module] = []
+     for setting in settings:
+-        if not setting.enabled:
+-            continue
+         augmentation = AUGMENTATIONS.get(setting.name)
+         selected.append(augmentation.build(setting.params))
+     return transforms.Compose(selected)
+```
+## Command
+`py -3.13 scripts/quality_gate.py`
+## Exit code
+1
+## Output
+```text
+== lint ==
+All checks passed!
+== format ==
+108 files already formatted
+== tests ==
+.....................................F..................                 [100%]
+================================== FAILURES ===================================
+__________ test_disabled_augmentation_is_not_in_the_transform_chain ___________
+
+    def test_disabled_augmentation_is_not_in_the_transform_chain() -> None:
+        transform = build_train_transform(
+            [
+                AugmentationSetting("random_rotation", True, {"degrees": 3.0}),
+                AugmentationSetting("random_horizontal_flip", False, {"p": 0.5}),
+            ]
+        )
+        names = [type(item).__name__ for item in transform.transforms]
+>       assert names == ["RandomRotation"]
+E       AssertionError: assert ['RandomRotat...rizontalFlip'] == ['RandomRotation']
+E         
+E         Left contains one more item: 'RandomHorizontalFlip'
+E         Use -v to get more diff
+
+tests\unit\test_models.py:86: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_models.py::test_disabled_augmentation_is_not_in_the_transform_chain
+1 failed, 55 passed in 11.75s
+FAILED: tests (exit 1)
+```

@@ -1,0 +1,44 @@
+# Breakage experiment: break-04-print-in-data.log
+## Applied diff
+```diff
+--- src\alzheimer_mri\data\checks\readable\__init__.py
++++ src\alzheimer_mri\data\checks\readable\__init__.py (broken)
+@@ -37,3 +37,7 @@
+ 
+ 
+ register_check(ReadableCheck())
++
++
++def _breakage_print() -> None:
++    print('breakage experiment')
+```
+## Command
+`C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\python.exe -m pytest tests/architecture/test_layers.py -q`
+## Exit code
+1
+## Output
+```text
+..F......                                                                [100%]
+================================== FAILURES ===================================
+____________________ test_library_code_does_not_use_print _____________________
+
+    def test_library_code_does_not_use_print() -> None:
+        violations: list[str] = []
+        for layer in (*ALLOWED_LAYERS,):
+            for path in _python_files(PACKAGE / layer):
+                tree = ast.parse(path.read_text(encoding="utf-8"))
+                for node in ast.walk(tree):
+                    if (
+                        isinstance(node, ast.Call)
+                        and isinstance(node.func, ast.Name)
+                        and node.func.id == "print"
+                    ):
+                        violations.append(f"{path.relative_to(ROOT)}:{node.lineno}")
+>       assert not violations, "\n".join(violations)
+E       AssertionError: src\alzheimer_mri\data\checks\readable\__init__.py:43
+E       assert not ['src\\alzheimer_mri\\data\\checks\\readable\\__init__.py:43']
+
+tests\architecture\test_layers.py:79: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/architecture/test_layers.py::test_library_code_does_not_use_print
+```

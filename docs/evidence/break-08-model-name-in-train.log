@@ -1,0 +1,42 @@
+# Breakage experiment: break-08-model-name-in-train.log
+## Applied diff
+```diff
+--- src\alzheimer_mri\train\trainer.py
++++ src\alzheimer_mri\train\trainer.py (broken)
+@@ -394,3 +394,5 @@
+         device=device,
+         parameter_count=parameter_total,
+     )
++
++BREAKAGE_MODEL_NAME = 'resnet18'
+```
+## Command
+`C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\python.exe -m pytest tests/architecture/test_layers.py -q`
+## Exit code
+1
+## Output
+```text
+.....F...                                                                [100%]
+================================== FAILURES ===================================
+_ test_model_specific_names_do_not_leak_into_training_evaluation_or_inference _
+
+    def test_model_specific_names_do_not_leak_into_training_evaluation_or_inference() -> None:
+        violations: list[str] = []
+        for layer in ("train", "evaluate", "infer"):
+            for path in _python_files(PACKAGE / layer):
+                tree = ast.parse(path.read_text(encoding="utf-8"))
+                for node in ast.walk(tree):
+                    if (
+                        isinstance(node, ast.Constant)
+                        and isinstance(node.value, str)
+                        and node.value in MODEL_NAMES
+                    ):
+                        violations.append(f"{path.relative_to(ROOT)}:{node.lineno}")
+>       assert not violations, "\n".join(violations)
+E       AssertionError: src\alzheimer_mri\train\trainer.py:398
+E       assert not ['src\\alzheimer_mri\\train\\trainer.py:398']
+
+tests\architecture\test_layers.py:123: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/architecture/test_layers.py::test_model_specific_names_do_not_leak_into_training_evaluation_or_inference
+```

@@ -79,6 +79,12 @@ py -3.13 -m pip install -e . --no-deps
 mri-cls --version
 ```
 
+也可以用一条命令完成同样的安装（脚本内部仍使用 pip，不创建虚拟环境）：
+
+```powershell
+py -3.13 scripts/install_env.py
+```
+
 也可以始终用 `py -3.13 -m alzheimer_mri` 调用同一个入口。训练
 ResNet-18 / MobileNetV3-Small 时会使用 torchvision 的 ImageNet
 预训练权重；本机缓存已准备好 ResNet-18 与 MobileNetV3-Small 权重。

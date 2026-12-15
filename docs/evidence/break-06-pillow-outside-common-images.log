@@ -1,0 +1,40 @@
+# Breakage experiment: break-06-pillow-outside-common-images.log
+## Applied diff
+```diff
+--- src\alzheimer_mri\train\trainer.py
++++ src\alzheimer_mri\train\trainer.py (broken)
+@@ -394,3 +394,5 @@
+         device=device,
+         parameter_count=parameter_total,
+     )
++
++from PIL import Image  # breakage experiment
+```
+## Command
+`C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\python.exe -m pytest tests/architecture/test_layers.py -q`
+## Exit code
+1
+## Output
+```text
+....F....                                                                [100%]
+================================== FAILURES ===================================
+________________ test_only_common_image_module_imports_pillow _________________
+
+    def test_only_common_image_module_imports_pillow() -> None:
+        violations: list[str] = []
+        for layer in ALLOWED_LAYERS:
+            for path in _python_files(PACKAGE / layer):
+                modules = _imported_modules(path)
+                if (
+                    any(module == "PIL" or module.startswith("PIL.") for module in modules)
+                    and path != PACKAGE / "common" / "images.py"
+                ):
+                    violations.append(str(path.relative_to(ROOT)))
+>       assert not violations, "\n".join(violations)
+E       AssertionError: src\alzheimer_mri\train\trainer.py
+E       assert not ['src\\alzheimer_mri\\train\\trainer.py']
+
+tests\architecture\test_layers.py:108: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/architecture/test_layers.py::test_only_common_image_module_imports_pillow
+```

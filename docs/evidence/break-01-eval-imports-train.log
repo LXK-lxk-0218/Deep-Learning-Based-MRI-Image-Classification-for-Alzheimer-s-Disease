@@ -1,0 +1,65 @@
+# Breakage experiment: break-01-eval-imports-train.log
+## Applied diff
+```diff
+--- src/alzheimer_mri/evaluate/evaluation.py
++++ src/alzheimer_mri/evaluate/evaluation.py (broken)
+@@ -26,6 +26,9 @@
+ from alzheimer_mri.metrics import compute_classification_metrics
+ from alzheimer_mri.model_io.images import load_and_preprocess
+ from alzheimer_mri.model_io.package import load_model_package, parameter_count
++from alzheimer_mri.train.trainer import train_model
++
++_ = train_model
+ 
+ logger = logging.getLogger(__name__)
+ 
+```
+## Command
+`py -3.13 scripts/quality_gate.py`
+## Exit code
+1
+## Output
+```text
+== lint ==
+All checks passed!
+== format ==
+108 files already formatted
+== tests ==
+FF......................................................                 [100%]
+================================== FAILURES ===================================
+____________________ test_dependencies_only_point_downward ____________________
+
+    def test_dependencies_only_point_downward() -> None:
+        violations: list[str] = []
+        for layer, allowed in ALLOWED_LAYERS.items():
+            for path in _python_files(PACKAGE / layer):
+                for module in _imported_modules(path):
+                    target = _layer_of(module)
+                    if target is not None and target not in allowed:
+                        violations.append(
+                            f"{path.relative_to(ROOT)} -> {module}（{layer} 不允许依赖 {target}）"
+                        )
+>       assert not violations, "\n".join(violations)
+E       AssertionError: src\alzheimer_mri\evaluate\evaluation.py -> alzheimer_mri.train.trainer（evaluate 不允许依赖 train）
+E       assert not ['src\\alzheimer_mri\\evaluate\\evaluation.py -> alzheimer_mri.train.trainer（evaluate 不允许依赖 train）']
+
+tests\architecture\test_layers.py:56: AssertionError
+____________ test_evaluation_and_inference_do_not_import_training _____________
+
+    def test_evaluation_and_inference_do_not_import_training() -> None:
+        for layer in ("evaluate", "infer"):
+            for path in _python_files(PACKAGE / layer):
+>               assert not any(_layer_of(module) == "train" for module in _imported_modules(path)), (
+                    f"{path} 不应导入 train"
+                )
+E               AssertionError: C:\Users\Lenovo\Desktop\人工智能项目\Deep Learning-Based MRI Image Classification for Alzheimers Disease\src\alzheimer_mri\evaluate\evaluation.py 不应导入 train
+E               assert not True
+E                +  where True = any(<generator object test_evaluation_and_inference_do_not_import_training.<locals>.<genexpr> at 0x0000020CA6253370>)
+
+tests\architecture\test_layers.py:62: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/architecture/test_layers.py::test_dependencies_only_point_downward
+FAILED tests/architecture/test_layers.py::test_evaluation_and_inference_do_not_import_training
+2 failed, 54 passed in 10.91s
+FAILED: tests (exit 1)
+```

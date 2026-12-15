@@ -1,0 +1,46 @@
+# Breakage experiment: break-05-manual-clock.log
+## Applied diff
+```diff
+--- src\alzheimer_mri\data\checks\known_class\__init__.py
++++ src\alzheimer_mri\data\checks\known_class\__init__.py (broken)
+@@ -36,3 +36,8 @@
+ 
+ 
+ register_check(KnownClassCheck())
++
++
++def _breakage_timer() -> float:
++    import time
++    return time.perf_counter()
+```
+## Command
+`C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\python.exe -m pytest tests/architecture/test_layers.py -q`
+## Exit code
+1
+## Output
+```text
+...F.....                                                                [100%]
+================================== FAILURES ===================================
+___________________ test_only_timing_module_calls_the_clock ___________________
+
+    def test_only_timing_module_calls_the_clock() -> None:
+        clock_names = {"perf_counter", "monotonic"}
+        violations: list[str] = []
+        for layer in ALLOWED_LAYERS:
+            for path in _python_files(PACKAGE / layer):
+                tree = ast.parse(path.read_text(encoding="utf-8"))
+                for node in ast.walk(tree):
+                    if (
+                        isinstance(node, ast.Attribute)
+                        and node.attr in clock_names
+                        and path != PACKAGE / "common" / "timing.py"
+                    ):
+                        violations.append(f"{path.relative_to(ROOT)}:{node.lineno}")
+>       assert not violations, "\n".join(violations)
+E       AssertionError: src\alzheimer_mri\data\checks\known_class\__init__.py:43
+E       assert not ['src\\alzheimer_mri\\data\\checks\\known_class\\__init__.py:43']
+
+tests\architecture\test_layers.py:95: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/architecture/test_layers.py::test_only_timing_module_calls_the_clock
+```

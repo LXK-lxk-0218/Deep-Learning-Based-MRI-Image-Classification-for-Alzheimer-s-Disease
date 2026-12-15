@@ -28,10 +28,7 @@ def sha256_file(path: Path) -> str:
 def find_canonical_prefix(names: list[str]) -> str:
     images = [name for name in names if Path(name).suffix.lower() in IMAGE_SUFFIXES]
     for prefix in PREFERRED_PREFIXES:
-        if all(
-            any(name.startswith(f"{prefix}{split}/") for name in images)
-            for split in SPLITS
-        ):
+        if all(any(name.startswith(f"{prefix}{split}/") for name in images) for split in SPLITS):
             return prefix
     raise SystemExit(
         "无法在压缩包中定位 train/val/test；请检查目录结构或手动解压到 data/raw/alzheimer_mri"
@@ -73,11 +70,15 @@ def prepare_raw(archive: Path, output: Path, *, force: bool) -> None:
                 (output / csv_name).write_bytes(zip_file.read(info))
                 csv_written = True
     for split in SPLITS:
-        count = sum(
-            1
-            for path in (output / split).rglob("*")
-            if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES
-        ) if (output / split).exists() else 0
+        count = (
+            sum(
+                1
+                for path in (output / split).rglob("*")
+                if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES
+            )
+            if (output / split).exists()
+            else 0
+        )
         print(f"{split}={count}")
     print(f"images={extracted}")
     print(f"details_csv={csv_written}")
@@ -105,9 +106,7 @@ def main() -> int:
     if args.expected_sha256:
         actual = sha256_file(args.archive)
         if actual.lower() != args.expected_sha256.lower():
-            raise SystemExit(
-                f"SHA-256 不匹配：期望 {args.expected_sha256}，实际 {actual}"
-            )
+            raise SystemExit(f"SHA-256 不匹配：期望 {args.expected_sha256}，实际 {actual}")
     prepare_raw(args.archive.resolve(), args.output.resolve(), force=args.force)
     return 0
 

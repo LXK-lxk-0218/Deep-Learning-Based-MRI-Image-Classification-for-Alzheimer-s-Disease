@@ -1,0 +1,40 @@
+# Breakage experiment: break-07-check-imports-file-library.log
+## Applied diff
+```diff
+--- src\alzheimer_mri\data\checks\class_balance\__init__.py
++++ src\alzheimer_mri\data\checks\class_balance\__init__.py (broken)
+@@ -66,3 +66,5 @@
+ 
+ 
+ register_check(ClassBalanceCheck())
++
++from pathlib import Path  # breakage experiment
+```
+## Command
+`C:\Users\Lenovo\AppData\Local\Programs\Python\Python313\python.exe -m pytest tests/architecture/test_layers.py -q`
+## Exit code
+1
+## Output
+```text
+.......F.                                                                [100%]
+================================== FAILURES ===================================
+______ test_check_implementations_do_not_import_file_or_image_libraries _______
+
+    def test_check_implementations_do_not_import_file_or_image_libraries() -> None:
+        checks_root = PACKAGE / "data" / "checks"
+        forbidden = {"PIL", "numpy", "os", "pathlib", "cv2", "torch", "torchvision"}
+        violations: list[str] = []
+        for name in CHECKS.names():
+            path = checks_root / name / "__init__.py"
+            for module in _imported_modules(path):
+                top = module.split(".")[0]
+                if top in forbidden:
+                    violations.append(f"{path.relative_to(ROOT)} -> {module}")
+>       assert not violations, "\n".join(violations)
+E       AssertionError: src\alzheimer_mri\data\checks\class_balance\__init__.py -> pathlib
+E       assert not ['src\\alzheimer_mri\\data\\checks\\class_balance\\__init__.py -> pathlib']
+
+tests\architecture\test_layers.py:148: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/architecture/test_layers.py::test_check_implementations_do_not_import_file_or_image_libraries
+```
