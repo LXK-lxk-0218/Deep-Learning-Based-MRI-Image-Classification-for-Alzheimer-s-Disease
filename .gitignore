@@ -1,0 +1,30 @@
+# Data and generated artifacts
+data/raw/
+data/processed/
+runs/
+*.pt
+*.pth
+*.ckpt
+
+# Local environment and caches
+.venv/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# IDE and local secrets
+.idea/
+.vscode/
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db

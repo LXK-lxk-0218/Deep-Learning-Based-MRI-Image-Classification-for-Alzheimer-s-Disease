@@ -1,0 +1,38 @@
+format_version: 1
+model: mobilenet_v3_small
+seed: 42
+input:
+  height: 128
+  width: 128
+data:
+  batch_size: 32
+  num_workers: 2
+  augmentation:
+    random_rotation:
+      enabled: true
+      params:
+        degrees: 5.0
+    random_affine_translation:
+      enabled: true
+      params:
+        translate: 0.04
+    random_horizontal_flip:
+      enabled: false
+      params:
+        p: 0.5
+optimizer:
+  name: adamw
+  lr: 0.0005
+  weight_decay: 0.0001
+scheduler:
+  name: cosine
+  t_max: 12
+epochs: 12
+early_stopping:
+  enabled: true
+  patience: 4
+  min_delta: 0.0001
+  monitor: val_loss
+loss:
+  class_weight: balanced
+device: auto

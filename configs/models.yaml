@@ -1,0 +1,33 @@
+format_version: 1
+models:
+  small_cnn:
+    enabled: true
+    module: alzheimer_mri.models.zoo.small_cnn
+    weights: null
+    params:
+      conv_channels: [16, 32, 64]
+      dropout: 0.2
+    input:
+      channels: 1
+      normalization: dataset_zscore
+    recommended_train_config: configs/train/small_cnn.yaml
+
+  resnet18:
+    enabled: true
+    module: alzheimer_mri.models.zoo.resnet18
+    weights: IMAGENET1K_V1
+    params: {}
+    input:
+      channels: 3
+      normalization: dataset_zscore
+    recommended_train_config: configs/train/resnet18.yaml
+
+  mobilenet_v3_small:
+    enabled: true
+    module: alzheimer_mri.models.zoo.mobilenet_v3_small
+    weights: IMAGENET1K_V1
+    params: {}
+    input:
+      channels: 3
+      normalization: dataset_zscore
+    recommended_train_config: configs/train/mobilenet_v3_small.yaml

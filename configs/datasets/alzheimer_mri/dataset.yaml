@@ -1,0 +1,66 @@
+format_version: 1
+name: alzheimer_mri
+description: >-
+  Kaggle Alzheimer Brain MRI（3 类预处理版）的 6,336 张 128x128 灰度 MRI 切片，
+  用于课程工程化研究，不作为临床诊断依据。
+root: data/raw/alzheimer_mri
+processed_root: data/processed
+
+layout:
+  type: split_folder
+  split_dirs:
+    train: train
+    val: val
+    test: test
+
+classes:
+  - name: Non_Demented
+    label: 0
+  - name: Very_Mild_Demented
+    label: 1
+  - name: Mild_Demented
+    label: 2
+
+image:
+  extensions:
+    - .jpg
+    - .jpeg
+    - .png
+  channels: 1
+  height: 128
+  width: 128
+
+split:
+  method: source
+  seed: 42
+  ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+
+checks:
+  readable:
+    enabled: true
+  known_class:
+    enabled: true
+  duplicate:
+    enabled: true
+  class_balance:
+    enabled: true
+    params:
+      max_imbalance_ratio: 5.0
+      min_per_class: 1
+  split_coverage:
+    enabled: true
+  image_spec:
+    enabled: true
+
+exclude: exclude.yaml
+
+provenance:
+  source_url: https://www.kaggle.com/datasets/mohiburrahmanrifat/alzheimer
+  license: CC0 1.0 Public Domain（Kaggle 元数据）；由原始四分类数据预处理而来
+  archive_sha256: 96ffbaf43ca80905212c900e5b594e9b0e31acf0d55d34f61d2fdb704b6f45b0
+  note: >-
+    用户提供的 archive.zip 还包含两份重复的原始图和 train-aug 增强图；
+    本配置只使用 Alzheimer_Split/Alzheimer_Split 下的 6,336 张原始图。
