@@ -1,5 +1,7 @@
 # Breakage experiment: break-01-eval-imports-train.log
+
 ## Applied diff
+
 ```diff
 --- src/alzheimer_mri/evaluate/evaluation.py
 +++ src/alzheimer_mri/evaluate/evaluation.py (broken)
@@ -14,18 +16,24 @@
  logger = logging.getLogger(__name__)
  
 ```
+
 ## Command
+
 `py -3.13 scripts/quality_gate.py`
+
 ## Exit code
+
 1
+
 ## Output
+
 ```text
 == lint ==
 All checks passed!
 == format ==
-108 files already formatted
+115 files already formatted
 == tests ==
-FF......................................................                 [100%]
+FF........................................................               [100%]
 ================================== FAILURES ===================================
 ____________________ test_dependencies_only_point_downward ____________________
 
@@ -54,12 +62,12 @@ ____________ test_evaluation_and_inference_do_not_import_training _____________
                 )
 E               AssertionError: C:\Users\Lenovo\Desktop\人工智能项目\Deep Learning-Based MRI Image Classification for Alzheimers Disease\src\alzheimer_mri\evaluate\evaluation.py 不应导入 train
 E               assert not True
-E                +  where True = any(<generator object test_evaluation_and_inference_do_not_import_training.<locals>.<genexpr> at 0x0000020CA6253370>)
+E                +  where True = any(<generator object test_evaluation_and_inference_do_not_import_training.<locals>.<genexpr> at 0x000001E134580BA0>)
 
 tests\architecture\test_layers.py:62: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/architecture/test_layers.py::test_dependencies_only_point_downward
 FAILED tests/architecture/test_layers.py::test_evaluation_and_inference_do_not_import_training
-2 failed, 54 passed in 10.91s
+2 failed, 56 passed in 28.55s
 FAILED: tests (exit 1)
 ```

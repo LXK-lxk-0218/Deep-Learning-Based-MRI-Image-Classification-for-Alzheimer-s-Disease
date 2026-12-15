@@ -1,5 +1,7 @@
 # Breakage experiment: break-02-disabled-augmentation-in-chain.log
+
 ## Applied diff
+
 ```diff
 --- src/alzheimer_mri/train/augmentations.py
 +++ src/alzheimer_mri/train/augmentations.py (broken)
@@ -13,18 +15,24 @@
          selected.append(augmentation.build(setting.params))
      return transforms.Compose(selected)
 ```
+
 ## Command
+
 `py -3.13 scripts/quality_gate.py`
+
 ## Exit code
+
 1
+
 ## Output
+
 ```text
 == lint ==
 All checks passed!
 == format ==
-108 files already formatted
+115 files already formatted
 == tests ==
-.....................................F..................                 [100%]
+.......................................F..................               [100%]
 ================================== FAILURES ===================================
 __________ test_disabled_augmentation_is_not_in_the_transform_chain ___________
 
@@ -45,6 +53,6 @@ E         Use -v to get more diff
 tests\unit\test_models.py:86: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/unit/test_models.py::test_disabled_augmentation_is_not_in_the_transform_chain
-1 failed, 55 passed in 11.75s
+1 failed, 57 passed in 28.58s
 FAILED: tests (exit 1)
 ```

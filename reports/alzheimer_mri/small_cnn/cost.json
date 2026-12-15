@@ -1,0 +1,14 @@
+{
+  "device": "cuda",
+  "batch_size": 1,
+  "warmup": 5,
+  "repeats": 30,
+  "forward_ms_mean": 44.91641,
+  "forward_ms_median": 57.87005,
+  "forward_ms_p95": 58.2574,
+  "format_version": 1,
+  "model": "small_cnn",
+  "snapshot_fingerprint": "ca29358710f80652511c840a6a476b005316918db33b813b00ec7d31cf0ec725",
+  "test_inference_seconds": 45.876387,
+  "measured_at": "2026-12-15T11:45:43Z"
+}

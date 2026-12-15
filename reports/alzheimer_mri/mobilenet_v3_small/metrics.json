@@ -1,0 +1,89 @@
+{
+  "format_version": 1,
+  "dataset": "alzheimer_mri",
+  "split": "test",
+  "snapshot_fingerprint": "ca29358710f80652511c840a6a476b005316918db33b813b00ec7d31cf0ec725",
+  "training_config_fingerprint": "3d0418f85fdfdb30843626f9dcbb4ecc0e1fd4511d2db4beb596f4a2270f443b",
+  "model": {
+    "name": "mobilenet_v3_small",
+    "parameter_count": 1520931,
+    "package_size_bytes": 6206679,
+    "training_summary": {
+      "best_epoch": 12,
+      "best_val_loss": 0.222205,
+      "best_val_accuracy": 0.909474,
+      "epochs_run": 12,
+      "early_stopped": false,
+      "device": "cuda",
+      "parameter_count": 1520931,
+      "num_train": 4435,
+      "num_val": 950
+    }
+  },
+  "data": {
+    "num_images": 951,
+    "class_names": [
+      "Non_Demented",
+      "Very_Mild_Demented",
+      "Mild_Demented"
+    ]
+  },
+  "metrics": {
+    "accuracy": 0.9106203995793901,
+    "macro_f1": 0.9110020540973136,
+    "per_class": [
+      {
+        "label": 0,
+        "name": "Non_Demented",
+        "precision": 0.9379014989293362,
+        "recall": 0.9125,
+        "f1": 0.925026399155227,
+        "support": 480
+      },
+      {
+        "label": 1,
+        "name": "Very_Mild_Demented",
+        "precision": 0.8888888888888888,
+        "recall": 0.8809523809523809,
+        "f1": 0.8849028400597907,
+        "support": 336
+      },
+      {
+        "label": 2,
+        "name": "Mild_Demented",
+        "precision": 0.8741721854304636,
+        "recall": 0.9777777777777777,
+        "f1": 0.9230769230769231,
+        "support": 135
+      }
+    ],
+    "confusion_matrix": [
+      [
+        438,
+        34,
+        8
+      ],
+      [
+        29,
+        296,
+        11
+      ],
+      [
+        0,
+        3,
+        132
+      ]
+    ],
+    "support": [
+      480,
+      336,
+      135
+    ],
+    "class_names": [
+      "Non_Demented",
+      "Very_Mild_Demented",
+      "Mild_Demented"
+    ]
+  },
+  "evaluation_policy": "test is used only for this final evaluation; val selects models"
+}

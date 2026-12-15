@@ -1,0 +1,89 @@
+{
+  "format_version": 1,
+  "dataset": "alzheimer_mri",
+  "split": "test",
+  "snapshot_fingerprint": "ca29358710f80652511c840a6a476b005316918db33b813b00ec7d31cf0ec725",
+  "training_config_fingerprint": "cda585f218c2536753f16f62324aed8211c429acbaa264d1368e05f63776a618",
+  "model": {
+    "name": "resnet18",
+    "parameter_count": 11178051,
+    "package_size_bytes": 44788875,
+    "training_summary": {
+      "best_epoch": 11,
+      "best_val_loss": 0.047072,
+      "best_val_accuracy": 0.987368,
+      "epochs_run": 12,
+      "early_stopped": false,
+      "device": "cuda",
+      "parameter_count": 11178051,
+      "num_train": 4435,
+      "num_val": 950
+    }
+  },
+  "data": {
+    "num_images": 951,
+    "class_names": [
+      "Non_Demented",
+      "Very_Mild_Demented",
+      "Mild_Demented"
+    ]
+  },
+  "metrics": {
+    "accuracy": 0.9873817034700315,
+    "macro_f1": 0.9866582506349791,
+    "per_class": [
+      {
+        "label": 0,
+        "name": "Non_Demented",
+        "precision": 0.9916317991631799,
+        "recall": 0.9875,
+        "f1": 0.9895615866388309,
+        "support": 480
+      },
+      {
+        "label": 1,
+        "name": "Very_Mild_Demented",
+        "precision": 0.9851190476190477,
+        "recall": 0.9851190476190477,
+        "f1": 0.9851190476190477,
+        "support": 336
+      },
+      {
+        "label": 2,
+        "name": "Mild_Demented",
+        "precision": 0.9781021897810219,
+        "recall": 0.9925925925925926,
+        "f1": 0.9852941176470589,
+        "support": 135
+      }
+    ],
+    "confusion_matrix": [
+      [
+        474,
+        5,
+        1
+      ],
+      [
+        3,
+        331,
+        2
+      ],
+      [
+        1,
+        0,
+        134
+      ]
+    ],
+    "support": [
+      480,
+      336,
+      135
+    ],
+    "class_names": [
+      "Non_Demented",
+      "Very_Mild_Demented",
+      "Mild_Demented"
+    ]
+  },
+  "evaluation_policy": "test is used only for this final evaluation; val selects models"
+}

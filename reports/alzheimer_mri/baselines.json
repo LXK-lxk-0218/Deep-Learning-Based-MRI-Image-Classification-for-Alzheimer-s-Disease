@@ -1,0 +1,19 @@
+{
+  "split": "test",
+  "num_images": 951,
+  "class_support": {
+    "Non_Demented": 480,
+    "Very_Mild_Demented": 336,
+    "Mild_Demented": 135
+  },
+  "majority": {
+    "accuracy": 0.5047318611987381,
+    "macro_f1": 0.2236198462613557,
+    "predicted_class": "Non_Demented"
+  },
+  "random_uniform": {
+    "accuracy": 0.35541535226077814,
+    "macro_f1": 0.3363661985613444,
+    "seed": 42
+  }
+}

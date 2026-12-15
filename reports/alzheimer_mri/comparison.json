@@ -1,0 +1,73 @@
+{
+  "format_version": 1,
+  "dataset": "alzheimer_mri",
+  "snapshot_fingerprint": "ca29358710f80652511c840a6a476b005316918db33b813b00ec7d31cf0ec725",
+  "split": "test",
+  "models": [
+    {
+      "name": "mobilenet_v3_small",
+      "macro_f1": 0.9110020540973136,
+      "accuracy": 0.9106203995793901,
+      "parameter_count": 1520931,
+      "package_size_bytes": 6206679,
+      "forward_ms_mean": 174.461963,
+      "forward_ms_median": 76.04895,
+      "forward_ms_p95": 463.2008,
+      "device": "cuda",
+      "best_epoch": 12,
+      "rank": 2
+    },
+    {
+      "name": "resnet18",
+      "macro_f1": 0.9866582506349791,
+      "accuracy": 0.9873817034700315,
+      "parameter_count": 11178051,
+      "package_size_bytes": 44788875,
+      "forward_ms_mean": 165.748323,
+      "forward_ms_median": 136.2746,
+      "forward_ms_p95": 597.3472,
+      "device": "cuda",
+      "best_epoch": 11,
+      "rank": 1
+    },
+    {
+      "name": "small_cnn",
+      "macro_f1": 0.47483624383065726,
+      "accuracy": 0.5604626708727655,
+      "parameter_count": 23715,
+      "package_size_bytes": 104670,
+      "forward_ms_mean": 44.91641,
+      "forward_ms_median": 57.87005,
+      "forward_ms_p95": 58.2574,
+      "device": "cuda",
+      "best_epoch": 13,
+      "rank": 3
+    }
+  ],
+  "ranking": [
+    "resnet18",
+    "mobilenet_v3_small",
+    "small_cnn"
+  ],
+  "best_model": "resnet18",
+  "baselines": {
+    "split": "test",
+    "num_images": 951,
+    "class_support": {
+      "Non_Demented": 480,
+      "Very_Mild_Demented": 336,
+      "Mild_Demented": 135
+    },
+    "majority": {
+      "accuracy": 0.5047318611987381,
+      "macro_f1": 0.2236198462613557,
+      "predicted_class": "Non_Demented"
+    },
+    "random_uniform": {
+      "accuracy": 0.35541535226077814,
+      "macro_f1": 0.3363661985613444,
+      "seed": 42
+    }
+  },
+  "conclusion": "在相同快照 `ca29358710f80652511c840a6a476b005316918db33b813b00ec7d31cf0ec725` 的 test 划分上，resnet18 的宏 F1 最高（0.986658），准确率 0.987382，参数量 11,178,051，单张前向均值 165.748323 ms。 次优 mobilenet_v3_small 的宏 F1 为 0.911002；其参数量 1,520,931，单张前向均值 174.461963 ms。 多数类基线宏 F1 为 0.223620，均匀随机基线宏 F1 为 0.336366。 模型选择只依据 val，test 仅用于本报告。"
+}
