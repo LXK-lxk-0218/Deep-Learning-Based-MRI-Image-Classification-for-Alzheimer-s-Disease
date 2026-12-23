@@ -1,0 +1,9 @@
+TITLE: PowerShell — 架构测试
+COMMAND: py -3.13 -m pytest tests/architecture -v --no-header
+
+============================= test session starts =============================
+collected 9 items
+
+tests\architecture\test_layers.py .........                              [100%]
+
+============================== 9 passed in 0.35s ==============================

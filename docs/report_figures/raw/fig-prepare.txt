@@ -1,0 +1,6 @@
+TITLE: PowerShell — mri-cls prepare --dataset alzheimer_mri
+COMMAND: mri-cls prepare --dataset alzheimer_mri
+
+2026-12-23 17:54:25,174 INFO alzheimer_mri.data.pipeline: 只读扫描：6336 个文件，耗时 2.285 秒
+2026-12-23 17:54:25,309 INFO alzheimer_mri.data.pipeline: 快照已发布：C:\Users\Lenovo\Desktop\人工智能项目\Deep Learning-Based MRI Image Classification for Alzheimers Disease\data\processed\snapshots\ca29358710f80652（6336 张，ca29358710f80652511c840a6a476b005316918db33b813b00ec7d31cf0ec725）
+2026-12-23 17:54:25,313 INFO alzheimer_mri.commands.prepare: prepare 完成：total=6336，fingerprint=ca29358710f80652511c840a6a476b005316918db33b813b00ec7d31cf0ec725，快照=data/processed/snapshots/ca29358710f80652

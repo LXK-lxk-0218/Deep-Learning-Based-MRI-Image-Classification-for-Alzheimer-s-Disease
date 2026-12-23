@@ -1,0 +1,11 @@
+TITLE: PowerShell — py -3.13 scripts/quality_gate.py
+COMMAND: py -3.13 scripts/quality_gate.py
+
+== lint ==
+All checks passed!
+== format ==
+118 files already formatted
+== tests ==
+..........................................................               [100%]
+58 passed in 11.93s
+QUALITY GATE: ALL GREEN

@@ -1,0 +1,37 @@
+[
+  {
+    "file": "fig-env.txt",
+    "title": "PowerShell — 版本与统一入口",
+    "command": "py -3.13 -m alzheimer_mri --version; mri-cls --help"
+  },
+  {
+    "file": "fig-prepare.txt",
+    "title": "PowerShell — mri-cls prepare --dataset alzheimer_mri",
+    "command": "mri-cls prepare --dataset alzheimer_mri"
+  },
+  {
+    "file": "fig-catalog.txt",
+    "title": "PowerShell — mri-cls catalog",
+    "command": "mri-cls catalog"
+  },
+  {
+    "file": "fig-config-error.txt",
+    "title": "PowerShell — 故意写错配置键，启动即报错",
+    "command": "mri-cls train --config configs/train/_broken_demo.yaml"
+  },
+  {
+    "file": "fig-quality-gate.txt",
+    "title": "PowerShell — py -3.13 scripts/quality_gate.py",
+    "command": "py -3.13 scripts/quality_gate.py"
+  },
+  {
+    "file": "fig-predict.txt",
+    "title": "PowerShell — 对文件夹批量推理",
+    "command": "mri-cls predict --run ... --source data/raw/alzheimer_mri/test/Mild_Demented"
+  },
+  {
+    "file": "fig-architecture-tests.txt",
+    "title": "PowerShell — 架构测试",
+    "command": "py -3.13 -m pytest tests/architecture -v --no-header"
+  }
+]

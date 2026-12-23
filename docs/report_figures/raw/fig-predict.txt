@@ -1,0 +1,11 @@
+TITLE: PowerShell — 对文件夹批量推理
+COMMAND: mri-cls predict --run ... --source data/raw/alzheimer_mri/test/Mild_Demented
+
+2026-12-23 17:55:01,897 INFO alzheimer_mri.commands.predict: predict 完成：valid=135，errors=0；结果=runs/predict/alzheimer_mri/20261223-095501-resnet18/predictions.csv
+
+> Get-Content predictions.csv -TotalCount 5
+path,status,predicted_class,probability,true_class,error
+mild_104.jpg,ok,Mild_Demented,0.99735719,Mild_Demented,
+mild_121.jpg,ok,Mild_Demented,0.98745257,Mild_Demented,
+mild_123.jpg,ok,Mild_Demented,0.99987793,Mild_Demented,
+mild_126.jpg,ok,Mild_Demented,0.99894530,Mild_Demented,

@@ -1,0 +1,35 @@
+TITLE: PowerShell — mri-cls catalog
+COMMAND: mri-cls catalog
+
+commands:
+  catalog
+  compare
+  evaluate
+  predict
+  prepare
+  train
+layouts:
+  filename  provides_splits=False  uses_filename_prefixes=True
+  folder  provides_splits=False  uses_filename_prefixes=False
+  split_filename  provides_splits=True  uses_filename_prefixes=True
+  split_folder  provides_splits=True  uses_filename_prefixes=False
+checks:
+  class_balance  fields=path,class_name,label,split
+  duplicate  fields=path,sha256,label,class_name
+  image_spec  fields=path,width,height,channels,decode_ok
+  known_class  fields=path,class_name,label
+  readable  fields=path,decode_ok,decode_error
+  split_coverage  fields=path,class_name,label,split
+splits:
+  random  requires_source_split=False
+  source  requires_source_split=True
+  stratified  requires_source_split=False
+augmentations:
+  random_affine_translation
+  random_horizontal_flip
+  random_rotation
+models:
+  mobilenet_v3_small  enabled=True  channels=3  module=alzheimer_mri.models.zoo.mobilenet_v3_small
+  resnet18  enabled=True  channels=3  module=alzheimer_mri.models.zoo.resnet18
+  small_cnn  enabled=True  channels=1  module=alzheimer_mri.models.zoo.small_cnn
+catalog 完成

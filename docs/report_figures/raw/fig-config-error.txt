@@ -1,0 +1,4 @@
+TITLE: PowerShell — 故意写错配置键，启动即报错
+COMMAND: mri-cls train --config configs/train/_broken_demo.yaml
+
+错误: configs/train/_broken_demo.yaml › seeed: 未知字段，是不是想写 'seed'？

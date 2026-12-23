@@ -1,0 +1,24 @@
+TITLE: PowerShell — 版本与统一入口
+COMMAND: py -3.13 -m alzheimer_mri --version; mri-cls --help
+
+0.1.0
+
+usage: mri-cls [-h] [--project-root PROJECT_ROOT] [--version]
+               {catalog,compare,evaluate,predict,prepare,train} ...
+
+阿尔茨海默病 MRI 图像分类工程化项目
+
+positional arguments:
+  {catalog,compare,evaluate,predict,prepare,train}
+    catalog             列出所有已注册的命令、布局、检查、划分、增强和模型
+    compare             对同数据集同快照的评估报告做对比
+    evaluate            仅在 test 上最终评估模型包并发布报告
+    predict             从模型包推理单张图或文件夹
+    prepare             扫描数据、检查、划分并发布快照
+    train               训练模型并写出自包含模型包
+
+options:
+  -h, --help            show this help message and exit
+  --project-root PROJECT_ROOT
+                        项目根目录；默认从当前目录向上寻找 pyproject.toml
+  --version             show program's version number and exit
