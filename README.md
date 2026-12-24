@@ -177,18 +177,21 @@ py -3.13 scripts/quality_gate.py
 
 ### 一键演示（答辩 / 课堂展示）
 
-双击 `scripts/demo.cmd` 即可按顺序演示，也可以从命令行运行：
+双击 `scripts/demo.cmd`，默认只演示三段：`5/8` 三模型对比、`6/8` 质量门、
+`7/8` 训练 1 轮（small_cnn 1 个 epoch）。每段前暂停，按 Enter 继续、输入
+q 退出，结束时打印各段耗时。
 
 ```powershell
-pwsh -File scripts/demo.ps1          # 交互：每段前暂停，按 Enter 继续，q 退出
-pwsh -File scripts/demo.ps1 -Full    # 额外现场训练 1 轮 small_cnn
-pwsh -File scripts/demo.ps1 -Auto    # 不暂停，自动跑完（自测）
+pwsh -File scripts/demo.ps1            # 默认：5/8 + 6/8 + 7/8
+pwsh -File scripts/demo.ps1 -SkipTrain # 同上，跳过训练
+pwsh -File scripts/demo.ps1 -All       # 完整 8 段（含环境、catalog、prepare、predict、追溯）
+pwsh -File scripts/demo.ps1 -Only 5,6  # 自定义段号（0-8）
+pwsh -File scripts/demo.ps1 -Auto      # 不暂停，自动跑完（自测）
 ```
 
-脚本分 8 段并逐段计时：环境确认 → 版本与帮助 → `catalog` → `prepare` →
-`predict`（test 951 张）→ `compare` → 质量门 → 运行记录与快照指纹，最后
-打印各段耗时汇总。它不重训三个模型、不改写 Git 历史，只读已有的模型包与
-报告；在本机实测全程约 60 秒。
+默认三段在本机实测约 33 秒（对比 5 秒、质量门 10 秒、训练 17 秒）。
+脚本不会重训三个模型、不改写 Git 历史；只有 `7/8` 会在 `runs/` 下新增一个
+一次性的训练目录，`runs/` 已被 `.gitignore` 排除。
 
 ## 5. 目录与维护入口
 
