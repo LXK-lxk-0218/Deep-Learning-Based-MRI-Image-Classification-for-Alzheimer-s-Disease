@@ -175,6 +175,21 @@ mri-cls predict --run runs/train/alzheimer_mri/<run-resnet18> `
 py -3.13 scripts/quality_gate.py
 ```
 
+### 一键演示（答辩 / 课堂展示）
+
+双击 `scripts/demo.cmd` 即可按顺序演示，也可以从命令行运行：
+
+```powershell
+pwsh -File scripts/demo.ps1          # 交互：每段前暂停，按 Enter 继续，q 退出
+pwsh -File scripts/demo.ps1 -Full    # 额外现场训练 1 轮 small_cnn
+pwsh -File scripts/demo.ps1 -Auto    # 不暂停，自动跑完（自测）
+```
+
+脚本分 8 段并逐段计时：环境确认 → 版本与帮助 → `catalog` → `prepare` →
+`predict`（test 951 张）→ `compare` → 质量门 → 运行记录与快照指纹，最后
+打印各段耗时汇总。它不重训三个模型、不改写 Git 历史，只读已有的模型包与
+报告；在本机实测全程约 60 秒。
+
 ## 5. 目录与维护入口
 
 ```text
